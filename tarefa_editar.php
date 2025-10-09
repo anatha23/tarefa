@@ -11,6 +11,58 @@
 </head>
 
 <body>
+    <?php 
+    // 1 PASSO: criar variaveis, para armazenar 
+    //os dados retornados pelo comando SELECT
+
+    id= $_POST"txtId";
+    $descricao = "";
+    $data_entrega ="";
+    $prioridade = "";
+    $responsavel = "";
+
+    //2 PASSO: construir o comando SQL - SELECT
+    $sql = "SELECT * FROM tarefa WHERE id= ?";
+
+    //3 PASSO: preparar o comando SQL para ser executado
+    //na conexao
+    $comando = $conexao->prepare($sql);
+
+    //4 PASSO: Associar os valores dos parametros do comando SQL
+    $comando->bind_param ("i", $id);
+
+    //5 PASSO: executar o comando SQL
+    $comando->execute();
+    
+    //OBS: como um comando SELECT traz um retorno
+    //de dados, precisamos guardar os resultados em uma variavel
+
+    $resultado = $comando->get_result();
+    if ($resultado->num_rows <=0)
+    {
+        echo "<h1>esta tarefa nao foi cadastrada! </h1>";
+    }
+    else
+    {
+       //OBS: Como um comando SELECT pode retornar
+       //varias linhas de registro, precisamos 
+       //capturar linha por linha dos valores
+       //que estao em resultado 
+
+       //pega uma linha /registro retornado
+       $registro= $resultado->fetch_assoc();
+
+       //preenche as variaveis com que o SELECT retornou
+       $descricao = $registro["descricao"];
+       $data_entrega = $registro["data_entrega"];
+       $prioridade = $registro["prioridade"];
+       $responsavel = $registro["responsavel"];
+
+       echo $descricao;
+       echo $responsavel;
+    }
+?>
+
     <form method="post">
     <div class="container">
         <div class="row">

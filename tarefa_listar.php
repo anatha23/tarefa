@@ -31,7 +31,32 @@
                                 <td>Responsável</td>
                             </tr>
 
+                            <?php
 
+                            //1 PASSO: Montar o comando SQL que sera executado
+                            $sql = "SELECT * FROM tarefa ORDER BY data_entrega DESC";
+                            //2 PASSO: prepara o comando para ser executado na conexao de dados
+                            $comando = $conexao->prepare ($sql);
+                            //3 PASSO: executar o comando
+                            $comando->execute();
+                            //4 PASSO: capturar os resultados trazidos pela MSQL
+                            $resultado = $comando ->get_result();
+                            //5 PASSO: pegar todas as linhas de dados que estao em RESULTADO 
+                            while ($registro = $resultado->fetch_assoc())
+                            {
+                                $descricao = registro["descricao"];
+                                $data_entrega = registro["data_entrega"];
+                                $prioridade= registro["prioridade"];
+                                $responsavel = registro["responsavel"];
+                                ?>
+                                <tr>
+                                    <td><?php echo $descricao ?></td>
+                                    <td><?php echo $data_entrega ?></td>
+                                    <td><?php echo $registro ?></td>
+                                    <td><?php echo $responsavel ?></td>
+                                </tr>
+
+                                <?php } ?>
                         </table>
                     </div>
 
